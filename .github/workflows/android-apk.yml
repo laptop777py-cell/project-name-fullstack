@@ -1,0 +1,24 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['client/**', '.github/workflows/android-apk.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - working-directory: client
+        run: flutter pub get
+      - working-directory: client
+        run: flutter analyze
+      - working-directory: client
+        run: flutter test
+      - working-directory: client
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-name-android-apk
+          path: client/build/app/outputs/flutter-apk/app-release.apk

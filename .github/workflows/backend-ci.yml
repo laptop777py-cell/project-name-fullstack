@@ -1,0 +1,20 @@
+name: Backend CI
+on:
+  push:
+    paths: ['server/**', '.github/workflows/backend-ci.yml']
+  pull_request:
+    paths: ['server/**', '.github/workflows/backend-ci.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r server/requirements.txt
+      - run: python -m pytest -q
+        working-directory: server
+        env:
+          DATABASE_URL: sqlite:///./ci.db
+          SECRET_KEY: test-only-secret-key-that-is-long-enough-for-ci
+          APP_ENV: test

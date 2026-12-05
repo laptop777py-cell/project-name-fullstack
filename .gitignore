@@ -1,0 +1,14 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+build/
+server/.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.jks
+*.keystore
+media/
+*.db
